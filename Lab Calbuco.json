@@ -1,0 +1,246 @@
+{
+  "name": "Lab Calbuco",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "032724be-ee20-492b-9988-a8084624767b",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { documento: 'OC-9102', monto_total: 320000 } },\n  { json: { documento: 'Factura 4521', monto_total: 1250000 } },\n  { json: { documento: 'Corrupto', monto_total: null } },\n  { json: { documento: 'Borde', monto_total: 500000 } }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "712e37fe-be8a-4132-a523-60551e1f9fc6",
+      "name": "Documentos de prueba"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "7ad17dae-c57a-4ff6-b44b-2e043e9d307d",
+              "leftValue": "={{ $json.monto_total }}",
+              "rightValue": "",
+              "operator": {
+                "type": "number",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "2896c711-b98e-4830-a602-90da371e7b20",
+      "name": "Datos completos"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "11705e4a-704d-4fdd-a067-f156f7c15658",
+              "leftValue": "={{ $json.monto_total }}",
+              "rightValue": 500000,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "88836614-7785-446f-ba3c-ae202e4ac18d",
+      "name": "Supera umbral"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "138850ff-55f6-4419-8453-c296342b5ddb",
+              "name": "estado",
+              "value": "Pendiente",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        -192
+      ],
+      "id": "8c0ef52e-0377-44cc-a773-41a769c86f6d",
+      "name": "Estado pendiente"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8f648972-5e45-4d61-882b-00fdaff8ac63",
+              "name": "estado",
+              "value": "Aprobado",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        0
+      ],
+      "id": "b45c6a2f-aa7a-4662-8bdd-a24939d85eb4",
+      "name": "Estado aprobado"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "aa27a876-f59f-4fe9-a99f-3b510b9073a6",
+              "name": "estado",
+              "value": "Contingencia",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        688,
+        192
+      ],
+      "id": "37b2d3db-5ac2-4bce-b65a-9efa3eebeb71",
+      "name": "Estado contingencia"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Documentos de prueba",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Documentos de prueba": {
+      "main": [
+        [
+          {
+            "node": "Datos completos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Datos completos": {
+      "main": [
+        [
+          {
+            "node": "Supera umbral",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Estado contingencia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supera umbral": {
+      "main": [
+        [
+          {
+            "node": "Estado pendiente",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Estado aprobado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Estado contingencia": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7551ffc6-deb6-4107-9445-47acff9c8906",
+  "meta": {
+    "instanceId": "7588040420f5e8bbdec6700562a4ddc81823cd0cae2e5c706a28670ce3960274"
+  },
+  "nodeGroups": [],
+  "id": "rt2I4UzsxGG0TExl",
+  "tags": []
+}
