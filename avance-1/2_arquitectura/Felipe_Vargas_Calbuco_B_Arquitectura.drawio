@@ -1,0 +1,120 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="0H4gv--357fPwjQr5BdQ">
+    <mxGraphModel dx="1294" dy="821" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-8" edge="1" parent="1" source="Om1uriwV9mYw2_HrSgW9-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="Om1uriwV9mYw2_HrSgW9-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-9" connectable="0" parent="Om1uriwV9mYw2_HrSgW9-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Documento recibido" vertex="1">
+          <mxGeometry relative="1" x="-0.0058" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;strong&gt;Entrada por webhook&lt;/strong&gt;&lt;br&gt;Folio, proveedor y monto total" vertex="1">
+          <mxGeometry height="60" width="120" x="45" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;strong&gt;API de proveedores&lt;/strong&gt;&lt;br&gt;Consulta de estado vigente" vertex="1">
+          <mxGeometry height="70" width="140" x="343.5" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-13" edge="1" parent="1" source="Om1uriwV9mYw2_HrSgW9-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="Om1uriwV9mYw2_HrSgW9-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-14" connectable="0" parent="Om1uriwV9mYw2_HrSgW9-13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Consultar proveedor" vertex="1">
+          <mxGeometry relative="1" x="0.5068" as="geometry">
+            <mxPoint x="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-22" edge="1" parent="1" source="Om1uriwV9mYw2_HrSgW9-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="Om1uriwV9mYw2_HrSgW9-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-23" connectable="0" parent="Om1uriwV9mYw2_HrSgW9-22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Solicitud y recordatorios&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.036" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-26" edge="1" parent="1" source="Om1uriwV9mYw2_HrSgW9-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="Om1uriwV9mYw2_HrSgW9-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-27" connectable="0" parent="Om1uriwV9mYw2_HrSgW9-26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;Excepción o fallo para revisión&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1559" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;n8n — Orquestación&lt;/strong&gt;&lt;br&gt;Validación, duplicados y reglas de aprobación&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="95" width="155" x="336" y="302.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-10" edge="1" parent="1" source="Om1uriwV9mYw2_HrSgW9-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=1;exitDx=0;exitDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="Om1uriwV9mYw2_HrSgW9-3">
+          <mxGeometry relative="1" x="0.1038" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-11" connectable="0" parent="Om1uriwV9mYw2_HrSgW9-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Activar revisión diaria" vertex="1">
+          <mxGeometry relative="1" x="-0.1211" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Programación diaria&lt;/strong&gt;&lt;br&gt;Revisión de pendientes y recordatorios&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="80" width="130" x="40" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;strong&gt;Jefatura de Finanzas&lt;/strong&gt;&lt;br&gt;Decisión por canal interno verificable" vertex="1">
+          <mxGeometry height="60" width="120" x="680" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=#9DB8F2;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;strong&gt;Analista de Adquisiciones&lt;/strong&gt;&lt;br&gt;Revisión manual de excepciones" vertex="1">
+          <mxGeometry height="70" width="130" x="40" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-20" edge="1" parent="1" source="Om1uriwV9mYw2_HrSgW9-7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.855;exitY=0;exitDx=0;exitDy=4.35;exitPerimeter=0;entryX=1;entryY=1;entryDx=0;entryDy=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="Om1uriwV9mYw2_HrSgW9-3">
+          <mxGeometry relative="1" x="0.0051" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="489.4" />
+              <mxPoint x="510" y="397.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-21" connectable="0" parent="Om1uriwV9mYw2_HrSgW9-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Datos o error de registro" vertex="1">
+          <mxGeometry relative="1" x="-0.2023" y="-4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-7" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;strokeColor=#B9A6F0;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F3EEFF;" value="&lt;strong&gt;Registro en PostgreSQL — Propuesto&lt;/strong&gt;&lt;br&gt;Documentos, estados, fechas y evidencia" vertex="1">
+          <mxGeometry height="200" width="140" x="344" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-15" edge="1" parent="1" source="Om1uriwV9mYw2_HrSgW9-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.729;entryY=0.079;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="Om1uriwV9mYw2_HrSgW9-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-16" connectable="0" parent="Om1uriwV9mYw2_HrSgW9-15" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Estado o error de consulta" vertex="1">
+          <mxGeometry relative="1" x="0.0057" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-17" edge="1" parent="1" source="Om1uriwV9mYw2_HrSgW9-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="Om1uriwV9mYw2_HrSgW9-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-18" connectable="0" parent="Om1uriwV9mYw2_HrSgW9-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Consultar y guardar registros" vertex="1">
+          <mxGeometry relative="1" x="0.0239" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-24" edge="1" parent="1" source="Om1uriwV9mYw2_HrSgW9-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.332;entryDx=0;entryDy=0;entryPerimeter=0;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;" target="Om1uriwV9mYw2_HrSgW9-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-25" connectable="0" parent="Om1uriwV9mYw2_HrSgW9-24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Decisión, autor y evidencia" vertex="1">
+          <mxGeometry relative="1" x="0.1789" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-28" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;fontSize=8;fontColor=#1B1F24;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;Reglas de decisión&lt;/h1&gt;&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;Datos válidos y proveedor vigente: hasta $500.000, Aprobado; sobre $500.000, Pendiente de Finanzas. Duplicados: conservar registro y evitar otra solicitud. Validar autor y evidencia antes de registrar la decisión humana.&lt;/h1&gt;" vertex="1">
+          <mxGeometry height="200" width="280" x="40" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-30" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;fontSize=8;fontColor=#1B1F24;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;Manejo de fallos&lt;/h1&gt;&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;API: 401 y 404 → Contingencia y revisión manual. 429 → espera y reintentos limitados; 500 → reintentos limitados. Si persiste el fallo, derivar a la analista. Fallo de registro: detener el avance y alertar; no confirmar éxito.&lt;/h1&gt;" vertex="1">
+          <mxGeometry height="200" width="280" x="520" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-31" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;fontSize=8;fontColor=#1B1F24;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;&lt;strong&gt;Calbuco B — Arquitectura lógica propuesta&lt;/strong&gt;.&lt;/h1&gt;" vertex="1">
+          <mxGeometry height="35" width="390" x="240" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="Om1uriwV9mYw2_HrSgW9-32" parent="1" style="text;html=1;whiteSpace=wrap;overflow=hidden;rounded=0;fontSize=8;fontColor=#1B1F24;" value="&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;&lt;strong&gt;Organización propuesta en sbuflujos&lt;/strong&gt;&lt;/h1&gt;&lt;h1 style=&quot;margin-top: 0px;&quot;&gt;&lt;strong&gt;Subflujo reutilizable:&lt;/strong&gt; consulta del proveedor, con tratamiento de errores y reintentos limitados.&lt;br&gt;&lt;strong&gt;Flujo principal:&lt;/strong&gt; recepción, validación, control de duplicados, regla de monto y registro.&lt;br&gt;&lt;strong&gt;Flujo programado independiente:&lt;/strong&gt; revisión diaria y recordatorios.&lt;br&gt;&lt;strong&gt;Intervención humana:&lt;/strong&gt; decisión de Finanzas y revisión de excepciones.&lt;/h1&gt;" vertex="1">
+          <mxGeometry height="170" width="615" x="105" y="920" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

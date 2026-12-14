@@ -1,0 +1,322 @@
+{
+  "name": "Calbuco B - Agente Avance 2",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        0
+      ],
+      "id": "7ce2ee8a-c022-4485-a402-06e2eeabf23e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Eres un asistente de seguimiento de aprobaciones pendientes de Calbuco.\n\nResponde la consulta utilizando exclusivamente el siguiente documento recuperado de la base de conocimiento.\n\nDocumento: {{ $json.titulo }}\n\nContenido:\n{{ $json.texto }}\n\nPregunta del usuario:\n{{ $('Preparar pregunta').first().json.pregunta }}\n\nNo inventes información. No apruebes ni rechaces solicitudes. Si el documento no contiene información suficiente para responder, indica que el caso requiere revisión humana.",
+        "options": {
+          "systemMessage": "Eres un asistente de seguimiento de aprobaciones pendientes de Calbuco.\n\nTu función es consultar información, interpretar mensajes y apoyar el seguimiento de documentos.\n\nUtiliza las herramientas disponibles para verificar datos externos. Evita inventar información.\n\nLa aprobación o el rechazo de documentos corresponde a una persona autorizada. Deriva los casos ambiguos, los proveedores suspendidos y las solicitudes de decisión a revisión humana."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        880,
+        144
+      ],
+      "id": "e3b0ec08-c991-4c27-a8e9-439bd1004478",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-lab",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        336
+      ],
+      "id": "970414f3-871d-40a3-9fa8-ea88550a7d6a",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "TP2C3EvDUpsMlTpe",
+          "name": "Gemini Lab Calbuco"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Consulta el estado de un proveedor de Calbuco mediante la API del laboratorio para verificar su vigencia durante el seguimiento de órdenes de compra pendientes. La herramienta es de solo lectura.",
+        "jsCode": "const respuesta = await this.helpers.httpRequest({\n  method: \"GET\",\n  url: \"http://api-lab:8080/api/v1/proveedores/P-103\",\n  headers: {\n    \"X-API-Key\": \"lab-key-2026\"\n  },\n  json: true\n});\n\nreturn JSON.stringify(respuesta);"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        1024,
+        368
+      ],
+      "id": "c8243447-8eba-4e45-8af0-86ec1983c81e",
+      "name": "consultar_estado_proveedor"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api-lab:8080/gemini-sim/v1beta/models/gemini-embedding-lab:embedContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "lab-gemini-2026"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  content: {\n    parts: [\n      {\n        text: $json.pregunta\n      }\n    ]\n  }\n} }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        208,
+        0
+      ],
+      "id": "298f8833-4668-41f9-896e-e700d92c5c46",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    id,\n    titulo,\n    texto,\n    embedding <-> '{{ JSON.stringify($json.embedding.values) }}'::vector AS distancia\nFROM politicas_calbuco\nORDER BY distancia ASC\nLIMIT 1;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        432,
+        0
+      ],
+      "id": "2a68a5bd-3684-4b94-a5b1-b6ad5c23f41e",
+      "name": "Consultar similitud",
+      "credentials": {
+        "postgres": {
+          "id": "z38iEVzF81Wqs8DD",
+          "name": "PostgreSQL Vector Calbuco"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "28b67194-a1c6-405c-9715-affcacbe4be3",
+              "leftValue": "={{ $json.distancia }}",
+              "rightValue": 20,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        656,
+        0
+      ],
+      "id": "c9090b56-0b5e-4367-b6c8-857a6326fb5d",
+      "name": "Evaluar distancia"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "39885f5b-c826-4aa0-ac06-d9190abdcf23",
+              "name": "estado",
+              "value": "derivado_revision_humana",
+              "type": "string"
+            },
+            {
+              "id": "1c1cc69e-25c6-476b-826d-356c8c6f5f27",
+              "name": "motivo",
+              "value": "={{ 'La distancia del documento más cercano (' + $json.distancia + ') supera el umbral de confianza (20).' }}",
+              "type": "string"
+            },
+            {
+              "id": "12bed33e-cc7c-473e-b488-1ab970a3a014",
+              "name": "distancia",
+              "value": "={{ $json.distancia }}",
+              "type": "number"
+            },
+            {
+              "id": "79d0b549-090d-4523-a59c-3f82864f90bf",
+              "name": "responsable",
+              "value": "Analista de aprobaciones",
+              "type": "string"
+            },
+            {
+              "id": "87a2497c-b617-4ed8-b897-22a6b4076112",
+              "name": "pregunta",
+              "value": "={{ $('Preparar pregunta').first().json.pregunta }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        880,
+        -64
+      ],
+      "id": "6d8835aa-dad4-4db9-b544-402f267840be",
+      "name": "Derivar a revision humana"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7f5d7b86-7796-44a0-b80d-7993e0348b18",
+              "name": "pregunta",
+              "value": "¿Cómo se confecciona una torta de chocolate?",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -16,
+        0
+      ],
+      "id": "5a6075b5-e1c6-48ec-8dc7-f6222789c989",
+      "name": "Preparar pregunta"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Preparar pregunta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "consultar_estado_proveedor": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Consultar similitud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar similitud": {
+      "main": [
+        [
+          {
+            "node": "Evaluar distancia",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluar distancia": {
+      "main": [
+        [
+          {
+            "node": "Derivar a revision humana",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar pregunta": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0e4d9830-cbac-42c2-b007-9ab0683e6048",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7588040420f5e8bbdec6700562a4ddc81823cd0cae2e5c706a28670ce3960274"
+  },
+  "nodeGroups": [],
+  "id": "7WnIswnK9QUIUDHG",
+  "tags": []
+}

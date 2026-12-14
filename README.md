@@ -46,3 +46,31 @@ docker compose start
 ```
 
 Esta prueba verifica detener e iniciar los mismos contenedores; no comprueba su eliminación y recreación.
+
+## Proyecto integrador — Calbuco, Caso B
+
+Automatización inteligente del seguimiento de aprobaciones pendientes, incorporando reglas de negocio, integración de sistemas, agentes de IA y supervisión humana.
+
+### Avances del proyecto
+
+| Hito | Contenido | Estado |
+|---|---|---|
+| [Avance 1](./avance-1/) | Diseño del proceso, AS-IS, TO-BE, evaluación de viabilidad e implementación del workflow de automatización. | Evaluado: 20/20 puntos |
+| [Avance 2](./avance-2/) | Ingeniería de prompts, agente con herramienta externa, base de conocimiento vectorial, RAG y derivación humana. | Entregado |
+| Proyecto final | Consolidación de la solución integral. | Pendiente |
+
+### Tecnologías utilizadas
+
+- n8n
+- Docker y Docker Compose
+- PostgreSQL y pgvector
+- Google Gemini (simulador del laboratorio)
+- Python y JavaScript
+- REST API
+- Retrieval-Augmented Generation (RAG)
+- Human-in-the-loop
+- Git y GitHub
+
+### Autor
+
+Felipe Vargas Espinoza
