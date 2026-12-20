@@ -2,15 +2,6 @@
 
 Prototipo de recepción y seguimiento de órdenes de compra. n8n consulta el maestro de proveedores del laboratorio, registra el resultado en PostgreSQL y permite consultar por folio el estado guardado.
 
-## Documentación y evidencias
-
-- [Diagrama TO-BE completo](01_diagnostico-diseno/diagramas/Calbuco_TO-BE_Gestion_CORE7.png)
-- [Modelo TO-BE editable en Bizagi](01_diagnostico-diseno/diagramas/Felipe_Vargas_Calbuco_B_TO_BE_Gestion.bpm)
-- [Diseño técnico](01_diagnostico-diseno/Felipe_Vargas_Diseno_Tecnico_Calbuco_Final.docx)
-- [Backlog y registro de pruebas](01_diagnostico-diseno/Felipe_Vargas_Backlog_y_Pruebas_Calbuco_Final.xlsx)
-- [Índice de evidencias](03_confiabilidad/README.md)
-- [Guion de presentación y demo](04_transferencia/Calbuco_Plan_Gamma_y_Guion_Final.md)
-
 ## Arquitectura implementada
 
 ![Arquitectura de Recepción, Seguimiento y pruebas del agente](01_diagnostico-diseno/diagramas/Calbuco_Arquitectura_Implementada.png)
@@ -100,7 +91,7 @@ F15 se ejecutó en el laboratorio habilitado. El Compose y el esquema se prepara
 
 ## Demostración
 
-- [Presentación de Calbuco](https://gamma.app/docs/Seguimiento-de-aprobaciones-pendientes-en-Calbuco-r9tdsoub1n2qj7y)
+- [Presentación de Calbuco (Google Slides)](https://docs.google.com/presentation/d/1BqIhhDHWxiqYxgJGZqmBbUETemDdwk6mAyN-fhChjO8/edit?usp=sharing)
 - [Webhook público de Seguimiento (POST)](https://simple-coffee-lumpiness.ngrok-free.dev/webhook/calbuco-core-seguimiento)
 
 El 20 de diciembre de 2026 la consulta pública de OC-CORE-019 devolvió HTTP 200 y estado Pendiente. Para repetirla, mantén Docker y ngrok en ejecución. Recepción se demuestra por el webhook local.
