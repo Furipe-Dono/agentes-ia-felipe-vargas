@@ -1,0 +1,4 @@
+20 de diciembre de 2026 · Recepción en modo de prueba
+Folio OC-CORE-020 · Proveedor P-500 · monto 100000
+Extracto reportado del nodo Consultar proveedor
+HTTP 500 · Falla interna simulada · ERR_BAD_RESPONSE

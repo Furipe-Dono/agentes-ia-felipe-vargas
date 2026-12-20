@@ -1,0 +1,175 @@
+{
+  "name": "Calbuco CORE Final — Seguimiento de órdenes",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "calbuco-core-seguimiento",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -544,
+        -32
+      ],
+      "id": "d6d15f08-228f-48ca-a16b-753b3f975a4d",
+      "name": "Recibir mensaje",
+      "webhookId": "a6ebb265-80c6-46e4-92ee-fff6e49c890b"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        176,
+        -112
+      ],
+      "id": "9a3d0552-f809-4a03-af04-3a0684543832",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT folio, proveedor, monto_total, estado\nFROM public.documentos\nWHERE tipo = 'OC'\n  AND proveedor = 'P-101'\n  AND folio = $1;",
+        "options": {
+          "queryReplacement": "={{ [String($json.body?.mensaje ?? '').match(/\\bOC-CORE-\\d+\\b/i)?.[0]?.toUpperCase() ?? ''] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        -96,
+        -112
+      ],
+      "id": "4358b1e2-927e-487d-99b6-33df8d4b4531",
+      "name": "Consultar estado OC",
+      "credentials": {
+        "postgres": {
+          "id": "z38iEVzF81Wqs8DD",
+          "name": "PostgreSQL Vector Calbuco"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "39fc3097-8d69-48fb-8ca4-2191a3554bc0",
+              "leftValue": "={{ /^¿?\\s*en\\s+qu[eé]\\s+estado\\s+est[aá]\\s+la\\s+OC-CORE-\\d+\\s*\\??$/i.test(String($json.body?.mensaje ?? '').trim()) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "a7d6e9b0-b0d4-446f-a133-6261ec5063d6",
+              "leftValue": "",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -320,
+        -32
+      ],
+      "id": "8320f7a0-6c2f-4bf9-9e0e-9ed29b480908",
+      "name": "¿Consulta de estado?"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"requiere_revision_humana\": true,\n  \"mensaje\": \"El mensaje requiere revisión humana.\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        -96,
+        64
+      ],
+      "id": "f8ed5a8e-75a9-45ee-8349-1422c8e54711",
+      "name": "Respond to Webhook1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Recibir mensaje": {
+      "main": [
+        [
+          {
+            "node": "¿Consulta de estado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar estado OC": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Consulta de estado?": {
+      "main": [
+        [
+          {
+            "node": "Consultar estado OC",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0a827608-8214-49f7-bd7a-ada51c14a780",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7588040420f5e8bbdec6700562a4ddc81823cd0cae2e5c706a28670ce3960274"
+  },
+  "nodeGroups": [],
+  "id": "CkqiXbeFphm7Lcsr",
+  "tags": []
+}

@@ -1,0 +1,44 @@
+name: calbuco-core7
+
+services:
+  n8n:
+    image: ${CALBUCO_N8N_IMAGE:?Indica la imagen usada por n8n en el laboratorio}
+    ports:
+      - "127.0.0.1:${CALBUCO_N8N_PORT:-5692}:5678"
+    environment:
+      TZ: America/Santiago
+      GENERIC_TIMEZONE: America/Santiago
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks:
+      - default
+      - laboratorio
+    depends_on:
+      pgvector:
+        condition: service_healthy
+
+  pgvector:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: calbuco
+      POSTGRES_USER: calbuco
+      POSTGRES_PASSWORD: ${CALBUCO_DB_PASSWORD:?Define una contraseña local}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./02_implementacion/carga_politicas.sql:/docker-entrypoint-initdb.d/02-politicas.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U calbuco -d calbuco"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+networks:
+  laboratorio:
+    external: true
+    name: ${CALBUCO_LAB_NETWORK:?Indica la red Docker de API Lab}
+
+volumes:
+  n8n_data:
+  pg_data:
