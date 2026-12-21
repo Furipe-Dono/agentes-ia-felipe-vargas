@@ -11,7 +11,7 @@ Prototipo de recepción y seguimiento de órdenes de compra. n8n consulta el mae
 | Workflows n8n | [Recepción](02_implementacion/01_calbuco_recepcion_documentos.json) · [Seguimiento](02_implementacion/02_calbuco_seguimiento_ordenes.json) · [Pruebas del agente](02_implementacion/03_calbuco_pruebas_agente.json) |
 | Evidencias | [Índice de confiabilidad](03_confiabilidad/README.md) · [Carpeta de capturas](04_transferencia/evidencias/) · [HTTP 500 y reintentos (E02)](04_transferencia/evidencias/E02%20%285%29/) · [Control de duplicados (F16)](04_transferencia/evidencias/F16%20%283%29/) · [Autenticación (F17)](04_transferencia/evidencias/F17%20%282%29/) |
 | Presentación y guion | [Google Slides](https://docs.google.com/presentation/d/1BqIhhDHWxiqYxgJGZqmBbUETemDdwk6mAyN-fhChjO8/edit) · [PowerPoint](04_transferencia/Felipe_Vargas_Calbuco_Presentacion_Final.pptx) · [Guion](04_transferencia/Calbuco_Plan_Gamma_y_Guion_Final.md) |
-| Video de demostración | Pendiente de regrabación. |
+| Video de demostración | [Ver grabación en Google Drive](https://drive.google.com/file/d/17qhhICHv-nExOcK3InnYERWNO_0_0te0/view?usp=sharing) |
 
 ## Arquitectura implementada
 
