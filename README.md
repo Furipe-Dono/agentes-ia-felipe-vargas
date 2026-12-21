@@ -56,7 +56,7 @@ Automatización inteligente del seguimiento de aprobaciones pendientes, incorpor
 | Hito | Contenido | Estado |
 |---|---|---|
 | [Avance 1](./avance-1/) | Diseño del proceso, AS-IS, TO-BE, evaluación de viabilidad e implementación del workflow de automatización. | Evaluado: 20/20 puntos |
-| [Avance 2](./avance-2/) | Ingeniería de prompts, agente con herramienta externa, base de conocimiento vectorial, RAG y derivación humana. | Entregado |
+| [Avance 2](./avance-2/) | Ingeniería de prompts, agente con herramienta externa, base de conocimiento vectorial, RAG y derivación humana. | Evaluado: 35/35 puntos |
 | [Proyecto final (tercer hito)](./proyecto-final/) | Proyecto integrador CORE 7 con documentación, workflows, pruebas y presentación. | Disponible para revisión |
 
 ### Tecnologías utilizadas
