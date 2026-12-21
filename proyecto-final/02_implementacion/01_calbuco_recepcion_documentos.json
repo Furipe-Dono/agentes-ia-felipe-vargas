@@ -286,7 +286,7 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "INSERT INTO public.documentos\n    (tipo, proveedor, folio, monto_total, proveedor_estado, estado, motivo)\nVALUES\n    ($1, $2, $3, $4, $5, $6, $7)\nRETURNING folio AS documento, monto_total, proveedor_estado, estado, motivo;",
+        "query": "WITH guardado AS (\n    INSERT INTO public.documentos\n        (tipo, proveedor, folio, monto_total, proveedor_estado, estado, motivo)\n    VALUES ($1, $2, $3, $4, $5, $6, $7)\n    ON CONFLICT (tipo, proveedor, folio) DO NOTHING\n    RETURNING folio AS documento, monto_total, proveedor_estado, estado, motivo\n)\nSELECT documento, monto_total, proveedor_estado, estado, motivo\nFROM guardado\nUNION ALL\nSELECT $3::text, NULL::numeric, NULL::text, 'Duplicado',\n       'Ya existe un documento con el mismo tipo, proveedor y folio'\nWHERE NOT EXISTS (SELECT 1 FROM guardado);",
         "options": {
           "queryReplacement": "={{ [   $('recibir documento').item.json.body.tipo,   $('recibir documento').item.json.body.proveedor,   $('recibir documento').item.json.body.documento,   $json.monto_total ?? (     Number.isFinite($('recibir documento').item.json.body.monto_total)     && $('recibir documento').item.json.body.monto_total >= 0       ? $('recibir documento').item.json.body.monto_total       : null   ),   $json.proveedor_estado ?? null,   $json.estado,   $json.motivo ?? null ] }}"
         }
@@ -446,7 +446,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "a28a1748-2ab9-49f6-a689-c47cc6f685b8",
+  "versionId": "1353b16f-db86-4d13-b660-258ea71172b6",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "7588040420f5e8bbdec6700562a4ddc81823cd0cae2e5c706a28670ce3960274"

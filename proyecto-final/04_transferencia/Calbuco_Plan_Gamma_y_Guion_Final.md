@@ -13,12 +13,12 @@ Crea una presentación 16:9. Usa los títulos y textos de esta sección como con
 | 3 | **Proceso propuesto.** n8n verifica el proveedor, evalúa el monto y registra el estado. Adquisiciones revisa contingencias y Finanzas decide sobre los pendientes. | TO-BE con rutas de aprobación, pendiente y contingencia. |
 | 4 | **Arquitectura en el laboratorio.** Recepción conecta n8n, API Lab y PostgreSQL. Seguimiento consulta por folio. El workflow de pruebas evalúa políticas con pgvector y el simulador gemini-lab. | Diagrama con flujos y datos intercambiados. |
 | 5 | **Retorno estimado.** ROI anual de **71,81 %** y recuperación en **6,98 meses** con tres minutos activos residuales. Con cinco minutos, **4,76 %** y **11,45 meses**. | Inversión $1.050.000 CLP, operación $55.000 CLP al mes y ahorro valorado a $8.000 CLP/h. |
-| 6 | **Demo de recepción y seguimiento.** Orden válida de P-101 por $500.001. El flujo registra Pendiente y el seguimiento devuelve el mismo estado. | Abrir URL verificada y ejecutar con folio nuevo. F15 como respaldo. |
+| 6 | **Prueba 1.** Consultar la OC-CORE-019 por el webhook publicado de Seguimiento. | Enviar X-Calbuco-Key con el valor oculto. Mostrar HTTP 200 y estado Pendiente. F17 respalda el rechazo sin cabecera. |
 | 7 | **Demo de contingencia.** La API devuelve HTTP 500 para P-500. Recepción reintenta dos veces y devuelve Contingencia. | Mostrar ejecución y respuesta. E02 como respaldo. |
 | 8 | **Retrospectiva.** Funcionó bien la trazabilidad del folio y la contingencia. Costó recuperar la política correcta porque las distancias se solapaban. Desde el inicio prepararía casos etiquetados y pruebas de regresión para cada export. | Mostrar F15, E02 y F14. |
-| 9 | **Roadmap.** 9 de 16 cerrados al 20 de diciembre. Revalidar y asegurar idempotencia por folio, simular la recuperación automática y validar la invocación del agente con un modelo compatible. | Componentes 10, 11 y 9 del backlog. |
+| 9 | **Plan de mejoras.** 10 de 16 componentes cerrados. Persistencia verificada en F16. | Mostrar autenticación verificada en F17. Mencionar recuperación dentro de un reintento e invocación de herramientas. |
 | 10 | **Cierre y accesos.** Presentar los recorridos comprobados, la limitación del agente y la documentación de entrega. | URL activa, repositorio, diseño técnico, Backlog y video. Incorporar solo enlaces verificados. |
-| 11 | **Anexo de evidencias.** Límite de monto, duplicado, proveedor suspendido, monto ausente, consulta y revisión humana. | F04 a F10. |
+| 11 | **Anexo de evidencias.** HTTP 500, revisión humana y consulta de estado. | E02, F14 y F15. Duplicados en F16. |
 | 12 | **Anexo técnico.** Comparación de prompts, API parametrizada y evaluación del umbral. | F12 a F15, exports y README. |
 
 ## Guion de grabación · objetivo 7:30
@@ -35,30 +35,30 @@ Crea una presentación 16:9. Usa los títulos y textos de esta sección como con
 «El webhook recibe el folio, el proveedor y el monto. n8n consulta al maestro y aplica la regla de clasificación. PostgreSQL conserva los estados, y una clave única evita repetir la misma orden. El seguimiento usa el folio para leer ese registro. Una solicitud directa de aprobación activa la respuesta de revisión humana. En otro workflow probé embeddings, búsqueda en pgvector y el paso por el nodo AI Agent con el simulador. La rama de consulta directa al maestro usa una credencial de n8n».
 
 **2:20–3:45 · Demo principal**  
-[Enviar por el webhook una orden de prueba de P-101 por 500001 con folio nuevo. Reservar tiempo para abrir n8n y la salida.]  
-«Espero una orden Pendiente, porque el monto supera el límite. En la ejecución podemos seguir la consulta a un proveedor vigente, la evaluación del monto y el guardado. Ahora envío la consulta del mismo folio al webhook de Seguimiento y compruebo que devuelve HTTP 200 y estado Pendiente».  
-[Consultar por el mismo folio en seguimiento. Si la ejecución nueva falla, identificar el fallo y mostrar la evidencia anterior F04/F09 como tal.]
+[En Postman, enviar una consulta por OC-CORE-019 al webhook publicado de Seguimiento con X-Calbuco-Key configurada y oculta.]
+«Esta orden de P-101 por $500.001 quedó Pendiente. Consulto la OC-CORE-019 desde Postman y Seguimiento devuelve HTTP 200 con el mismo folio y estado».
+[Si la consulta en vivo falla, mostrar F15 como evidencia registrada.]
 
 **3:45–4:55 · Demo de contingencia**  
-[Envía una orden nueva de tipo OC, proveedor P-500 y monto 100000. Abre la ejecución de Recepción.]  
+[Activar la Test URL de Recepción. Enviar tipo OC, un folio nuevo, proveedor P-500 y monto_total 100000. Abrir la ejecución en n8n.]
 «La API del laboratorio devuelve un 500 simulado. Recepción hace un intento inicial, reintenta dos veces y activa la rama Falla de consulta. Postman recibe HTTP 200 con estado Contingencia y el motivo queda registrado. En otra ejecución, la orden de P-101 por el mismo monto sí quedó Aprobada».  
-[Muestra la respuesta y la rama ejecutada. Usa E02 como respaldo de los logs y la segunda orden.]
+[Mostrar el HTTP 500 en Consultar proveedor, los tres intentos en los logs de API Lab, la rama Falla de consulta y el HTTP 200 con estado Contingencia en Postman. E02 documenta el ensayo histórico OC-CORE-020.]
 
 **4:55–5:45 · Viabilidad**  
 «Doscientos veinte pendientes por diez minutos equivalen a 36,67 horas activas al mes. Con tres minutos residuales por caso, se liberarían 25,67 horas. A ocho mil pesos por hora, después de descontar 55 mil pesos de operación mensual, el beneficio estimado es de unos 150 mil pesos al mes. Sobre una inversión de un millón cincuenta mil pesos, el ROI a doce meses sería 71,81 %. Si el trabajo residual sube a cinco minutos, el retorno se acerca al 4,76 % anual. Los tiempos reales se deben medir en piloto».
 
 **5:45–6:40 · Retrospectiva**  
-«Lo que funcionó mejor de lo esperado fue poder seguir el mismo folio desde Recepción hasta la consulta y mostrar la contingencia con evidencia. Lo que más costó fue recuperar la política correcta. Varias fuentes impertinentes quedaron a menor distancia que la pertinente. Si empezara de nuevo, definiría desde el principio un conjunto de consultas etiquetadas y repetiría las pruebas de regresión al cambiar cada workflow».
+«La primera dificultad fue recuperar la política correcta. Las distancias de documentos pertinentes e impertinentes se solapaban. Probé un umbral de 20 y comprobé en F14 que el caso 02 se derivó a revisión humana. La segunda fue la falla de la consulta al proveedor. En el laboratorio, P-500 devolvió un HTTP 500 simulado. Configuré dos reintentos y una salida a Contingencia si el error persistía. Los logs de E02 muestran tres intentos en total y Postman confirmó la contingencia».
 
 **6:40–7:30 · Roadmap y cierre**  
-«Tenemos nueve componentes cerrados. Los siguientes pasos son revalidar que un folio reenviado conserva una sola fila, provocar un 500 seguido de un 200 en una misma ejecución y probar que el agente invoca la herramienta con un modelo compatible. El backlog detalla los pendientes y el índice de confiabilidad enlaza a las capturas».  
+«Tenemos diez componentes cerrados. En F16 reenvié la misma orden y el flujo devolvió Duplicado. PostgreSQL conservó una sola fila con el estado y monto originales. Quedan por verificar la autenticación del webhook, la recuperación dentro de una misma ejecución y la invocación de herramientas del agente».
 [Dejar los enlaces en pantalla. Cronometrar un ensayo completo con las transiciones y ajustar entre 7:00 y 8:00.]
 
 ## Texto para README o Google Docs de entrega
 
 ### Qué hace
 
-Calbuco recibe órdenes de compra, consulta la vigencia del proveedor, clasifica el ingreso por monto y registra estados en PostgreSQL. La prueba de duplicados debe repetirse con el export actual. Otro webhook consulta el estado por folio y señala solicitudes de decisión para revisión humana. Un workflow manual mide la recuperación de políticas y prueba la conexión con el simulador del laboratorio.
+Calbuco recibe órdenes de compra, consulta la vigencia del proveedor, clasifica el ingreso por monto y registra estados en PostgreSQL. El reenvío fue verificado con el flujo actualizado en F16. Otro webhook consulta el estado por folio y señala solicitudes de decisión para revisión humana. Un workflow manual mide la recuperación de políticas y prueba la conexión con el simulador del laboratorio.
 
 ### Instalación de laboratorio
 

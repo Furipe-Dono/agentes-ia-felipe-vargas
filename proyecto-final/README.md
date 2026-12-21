@@ -2,6 +2,17 @@
 
 Prototipo de recepción y seguimiento de órdenes de compra. n8n consulta el maestro de proveedores del laboratorio, registra el resultado en PostgreSQL y permite consultar por folio el estado guardado.
 
+## Archivos de la entrega
+
+| Recurso | Acceso |
+|---|---|
+| Diseño técnico | [Documento de diseño](01_diagnostico-diseno/Felipe_Vargas_Diseno_Tecnico_Calbuco_Final.docx) |
+| Backlog y registro de pruebas | [Planilla de seguimiento](01_diagnostico-diseno/Felipe_Vargas_Backlog_y_Pruebas_Calbuco_Final.xlsx) |
+| Workflows n8n | [Recepción](02_implementacion/01_calbuco_recepcion_documentos.json) · [Seguimiento](02_implementacion/02_calbuco_seguimiento_ordenes.json) · [Pruebas del agente](02_implementacion/03_calbuco_pruebas_agente.json) |
+| Evidencias | [Índice de confiabilidad](03_confiabilidad/README.md) · [Carpeta de capturas](04_transferencia/evidencias/) · [HTTP 500 y reintentos (E02)](04_transferencia/evidencias/E02%20%285%29/) · [Control de duplicados (F16)](04_transferencia/evidencias/F16%20%283%29/) · [Autenticación (F17)](04_transferencia/evidencias/F17%20%282%29/) |
+| Presentación y guion | [Google Slides](https://docs.google.com/presentation/d/1BqIhhDHWxiqYxgJGZqmBbUETemDdwk6mAyN-fhChjO8/edit) · [PowerPoint](04_transferencia/Felipe_Vargas_Calbuco_Presentacion_Final.pptx) · [Guion](04_transferencia/Calbuco_Plan_Gamma_y_Guion_Final.md) |
+| Video de demostración | Pendiente de regrabación. |
+
 ## Arquitectura implementada
 
 ![Arquitectura de Recepción, Seguimiento y pruebas del agente](01_diagnostico-diseno/diagramas/Calbuco_Arquitectura_Implementada.png)
@@ -83,17 +94,27 @@ El monto supera 500000. La rama `Estado pendiente` llega a `Guardar documento`, 
 
 Compara el folio y el estado con el resultado de Recepción. En F15, Postman devolvió HTTP 200 OK, folio `OC-CORE-019`, proveedor `P-101`, monto `500001` y estado `Pendiente`.
 
+## Control de duplicados
+
+Recepción identifica documentos por tipo, proveedor y folio. PostgreSQL aplica un índice único y Recepción usa `ON CONFLICT DO NOTHING` para conservar el registro original. En [F16](04_transferencia/evidencias/F16%20%283%29/), el primer envío de OC-CORE-DUP-001 quedó Aprobado, el segundo devolvió HTTP 200 con estado `Duplicado` y PostgreSQL conservó una sola fila por $500.000.
+
 ## Evidencias y limitaciones
 
 Las dos capturas de esta prueba están en `04_transferencia/evidencias/F15 (2)/`. El backlog y el diseño técnico están en `01_diagnostico-diseno/`. El guion y las evidencias están en `04_transferencia/`.
 
-F15 se ejecutó en el laboratorio habilitado. El Compose y el esquema se prepararon para una instancia separada. Queda ejecutar la guía en Docker y verificar el acceso del evaluador. El export actual de Recepción debe revalidarse al reenviar el mismo folio. En el agente, se verificó la consulta HTTP directa al maestro. La invocación autónoma de la herramienta queda pendiente de una prueba con un modelo que la ejecute.
+F15 se ejecutó en el laboratorio habilitado. El Compose y el esquema se prepararon para una instancia separada. Queda ejecutar la guía en Docker y verificar el acceso del evaluador. En el agente, se verificó la consulta HTTP directa al maestro. La invocación autónoma de la herramienta queda pendiente de una prueba con un modelo que la ejecute.
+
+## Autenticación de Seguimiento
+
+El nodo `Recibir mensaje` del workflow de Seguimiento usa **Header Auth**. Al importar el workflow, crea o vincula una credencial con la cabecera `X-Calbuco-Key` y un valor secreto, y publica la versión. Para consultar desde Postman, usa la URL pública HTTPS y envía la misma cabecera. Guarda el valor solo en la credencial y en tu cliente de pruebas.
+
+En [F17](04_transferencia/evidencias/F17%20%282%29/), la consulta por OC-CORE-019 devolvió **HTTP 200 y estado Pendiente** con la clave correcta y **HTTP 403** al omitir la cabecera. Habilita el túnel público durante la presentación y ciérralo al terminar.
 
 ## Demostración
 
 - [Presentación de Calbuco (Google Slides)](https://docs.google.com/presentation/d/1BqIhhDHWxiqYxgJGZqmBbUETemDdwk6mAyN-fhChjO8/edit?usp=sharing)
 - [Webhook público de Seguimiento (POST)](https://simple-coffee-lumpiness.ngrok-free.dev/webhook/calbuco-core-seguimiento)
 
-El 20 de diciembre de 2026 la consulta pública de OC-CORE-019 devolvió HTTP 200 y estado Pendiente. Para repetirla, mantén Docker y ngrok en ejecución. Recepción se demuestra por el webhook local.
+El 20 de diciembre de 2026 la consulta pública de OC-CORE-019 devolvió HTTP 200 y estado Pendiente. Para repetirla, mantén Docker y ngrok en ejecución y envía la cabecera de autenticación de Seguimiento. Recepción se demuestra con la URL de prueba local. Para ensayar el HTTP 500, envía una OC con folio nuevo, proveedor P-500 y `monto_total: 100000`. Muestra el fallo, los dos reintentos y la respuesta en Contingencia. El caso histórico está en [E02](04_transferencia/evidencias/E02%20%285%29/).
 
 Consulta el [índice de confiabilidad y pruebas](03_confiabilidad/README.md) para ubicar el registro y las capturas.

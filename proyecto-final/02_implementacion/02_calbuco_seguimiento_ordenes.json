@@ -5,6 +5,7 @@
       "parameters": {
         "httpMethod": "POST",
         "path": "calbuco-core-seguimiento",
+        "authentication": "headerAuth",
         "responseMode": "responseNode",
         "options": {}
       },
@@ -16,7 +17,13 @@
       ],
       "id": "d6d15f08-228f-48ca-a16b-753b3f975a4d",
       "name": "Recibir mensaje",
-      "webhookId": "a6ebb265-80c6-46e4-92ee-fff6e49c890b"
+      "webhookId": "a6ebb265-80c6-46e4-92ee-fff6e49c890b",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "bzcFBjG3Wiu9oR41",
+          "name": "Header Auth account"
+        }
+      }
     },
     {
       "parameters": {
@@ -159,12 +166,12 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "0a827608-8214-49f7-bd7a-ada51c14a780",
+  "versionId": "9d11f87c-2fd2-48cf-85b3-4d736b55c3fd",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "7588040420f5e8bbdec6700562a4ddc81823cd0cae2e5c706a28670ce3960274"

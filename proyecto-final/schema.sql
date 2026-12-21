@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS public.documentos (
     fecha_respuesta timestamptz
 );
 
-CREATE INDEX IF NOT EXISTS documentos_tipo_proveedor_folio_idx
+CREATE UNIQUE INDEX IF NOT EXISTS documentos_tipo_proveedor_folio_ux
     ON public.documentos (tipo, proveedor, folio);
 
 CREATE TABLE IF NOT EXISTS public.politicas_calbuco (
